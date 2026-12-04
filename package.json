@@ -93,7 +93,7 @@
     "format:check": "prettier --check \"**/*.{js,mjs,cjs,ts,tsx,scss,css,json,md,yml,yaml,html}\" --ignore-unknown",
     "stylelint": "stylelint \"{shared,core,website,cms,experiments}/**/*.scss\"",
     "hooks:install": "node shared/scripts/install-hooks.mjs",
-    "docs:typedoc": "typedoc",
+    "docs:typedoc": "typedoc && node shared/scripts/docs/canonicalize-typedoc-links.mjs",
     "docs:sassdoc": "node shared/scripts/docs/sassdoc-lite.mjs",
     "docs": "yarn docs:api && yarn docs:jsdocs && yarn docs:typedoc && yarn docs:sassdoc",
     "gates": "node shared/scripts/verify/scope-gates.mjs run --all",
