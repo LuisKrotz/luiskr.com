@@ -1,6 +1,6 @@
 {
   "name": "luiskr.com",
-  "version": "5.3.25",
+  "version": "5.3.27",
   "private": true,
   "workspaces": [
     "shared",
@@ -93,7 +93,7 @@
     "format:check": "prettier --check \"**/*.{js,mjs,cjs,ts,tsx,scss,css,json,md,yml,yaml,html}\" --ignore-unknown",
     "stylelint": "stylelint \"{shared,core,website,cms,experiments}/**/*.scss\"",
     "hooks:install": "node shared/scripts/install-hooks.mjs",
-    "docs:typedoc": "typedoc",
+    "docs:typedoc": "typedoc && node shared/scripts/docs/canonicalize-typedoc-links.mjs",
     "docs:sassdoc": "node shared/scripts/docs/sassdoc-lite.mjs",
     "docs": "yarn docs:api && yarn docs:jsdocs && yarn docs:typedoc && yarn docs:sassdoc",
     "gates": "node shared/scripts/verify/scope-gates.mjs run --all",
@@ -138,11 +138,17 @@
     "**/workbox-build/glob": "14.0.6",
     "**/test-exclude/glob": "14.0.6",
     "**/mythos-agent/glob": "14.0.6",
-    "**/typescript-estree/minimatch": "11.0.8",
-    "typedoc/minimatch": "10.2.5",
-    "**/app-builder-lib/minimatch": "11.0.8",
-    "**/@electron/universal/minimatch": "11.0.8",
-    "**/test-exclude/minimatch": "11.0.8"
+    "**/typescript-estree/minimatch": "11.0.10",
+    "**/typedoc/minimatch": "10.2.6",
+    "**/app-builder-lib/minimatch": "11.0.10",
+    "**/@electron/universal/minimatch": "11.0.10",
+    "**/test-exclude/minimatch": "11.0.10",
+    "**/cross-spawn": "^7.1.2",
+    "**/tar": "^8.1.2",
+    "**/terser": "^5.51.4",
+    "**/websocket-driver": "^0.8.3",
+    "**/lighthouse/ws": "^7.5.14",
+    "**/ws": "^8.23.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
