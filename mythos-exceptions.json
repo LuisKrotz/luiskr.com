@@ -4,14 +4,14 @@
       "rule": "xss-unescaped",
       "file": "core/jsx.ts",
       "line": 50,
-      "justification": "Comment documenting that the dangerouslySetInnerHTML prop path is sanitized — not an executable sink.",
+      "justification": "Comment documenting that the dangerouslySetInnerHTML prop path is sanitized \u00e2\u20ac\u201d not an executable sink.",
       "review": "2027-05-09"
     },
     {
       "rule": "xss-unescaped",
       "file": "core/jsx.ts",
       "line": 118,
-      "justification": "The JSX runtime's own sink — innerHTML is assigned only after sanitizeHtml() (tag+attr allowlist) runs on the value.",
+      "justification": "The JSX runtime's own sink \u00e2\u20ac\u201d innerHTML is assigned only after sanitizeHtml() (tag+attr allowlist) runs on the value.",
       "review": "2027-05-09"
     },
     {
@@ -25,182 +25,182 @@
       "rule": "xss-unescaped",
       "file": "core/locale/reader-content.ts",
       "line": 46,
-      "justification": "Copies innerHTML between two elements of the same already-parsed document (h1→h2 promotion) — no new untrusted input enters the DOM.",
+      "justification": "Copies innerHTML between two elements of the same already-parsed document (h1\u00e2\u2020\u2019h2 promotion) \u00e2\u20ac\u201d no new untrusted input enters the DOM.",
       "review": "2027-05-09"
     },
     {
       "rule": "xss-unescaped",
       "file": "core/locale/reader-content.ts",
       "line": 132,
-      "justification": "Parked-article swap assigns fetched CMS markup. Content is first-party Firebase/locale data behind admin-only write access — the same trust boundary every other CMS HTML surface uses; sanitizing would strip legitimate article markup (img/media) and break rendering.",
+      "justification": "Parked-article swap assigns fetched CMS markup. Content is first-party Firebase/locale data behind admin-only write access \u00e2\u20ac\u201d the same trust boundary every other CMS HTML surface uses; sanitizing would strip legitimate article markup (img/media) and break rendering.",
       "review": "2027-05-09"
     },
     {
       "rule": "xss-unescaped",
       "file": "shared/src/globals.d.ts",
       "line": 18,
-      "justification": "TypeScript type declaration for the dangerouslySetInnerHTML prop shape — no executable code.",
+      "justification": "TypeScript type declaration for the dangerouslySetInnerHTML prop shape \u00e2\u20ac\u201d no executable code.",
       "review": "2027-05-09"
     },
     {
       "rule": "xss-unescaped",
       "file": "core/utils/data/sanitize.ts",
       "line": 12,
-      "justification": "Doc comment inside the sanitizer itself showing usage — not a sink.",
+      "justification": "Doc comment inside the sanitizer itself showing usage \u00e2\u20ac\u201d not a sink.",
       "review": "2027-05-09"
     },
     {
       "rule": "xss-unescaped",
       "file": "core/tokens/jsx/props.ts",
       "line": 73,
-      "justification": "Token constant holding the prop-name string 'dangerouslySetInnerHTML' — data, not a sink.",
+      "justification": "Token constant holding the prop-name string 'dangerouslySetInnerHTML' \u00e2\u20ac\u201d data, not a sink.",
       "review": "2027-05-09"
     },
     {
       "rule": "xss-unescaped",
       "file": "shared/scripts/build/browser-loader.js",
       "line": 316,
-      "justification": "Static fallback markup string with zero interpolation — build-time browser loader, no user input.",
+      "justification": "Static fallback markup string with zero interpolation \u00e2\u20ac\u201d build-time browser loader, no user input.",
       "review": "2027-05-09"
     },
     {
       "rule": "xss-unescaped",
       "file": "website/views/legal/Legal.tsx",
       "line": 160,
-      "justification": "Comment noting CMS HTML paragraphs go through dangerouslySetInnerHTML — documentation, not a sink.",
+      "justification": "Comment noting CMS HTML paragraphs go through dangerouslySetInnerHTML \u00e2\u20ac\u201d documentation, not a sink.",
       "review": "2027-05-09"
     },
     {
       "rule": "xss-unescaped",
       "file": "website/views/legal/Legal.tsx",
       "line": 258,
-      "justification": "dangerouslySetInnerHTML prop — value is sanitized by the JSX runtime (sanitizeHtml allowlist) before reaching innerHTML.",
+      "justification": "dangerouslySetInnerHTML prop \u00e2\u20ac\u201d value is sanitized by the JSX runtime (sanitizeHtml allowlist) before reaching innerHTML.",
       "review": "2027-05-09"
     },
     {
       "rule": "xss-unescaped",
       "file": "website/components/legal/Footer.tsx",
       "line": 226,
-      "justification": "dangerouslySetInnerHTML prop — sanitized by the JSX runtime before reaching innerHTML.",
+      "justification": "dangerouslySetInnerHTML prop \u00e2\u20ac\u201d sanitized by the JSX runtime before reaching innerHTML.",
       "review": "2027-05-09"
     },
     {
       "rule": "xss-unescaped",
       "file": "website/components/feedback/CookieBanner.tsx",
       "line": 238,
-      "justification": "dangerouslySetInnerHTML prop — sanitized by the JSX runtime before reaching innerHTML.",
+      "justification": "dangerouslySetInnerHTML prop \u00e2\u20ac\u201d sanitized by the JSX runtime before reaching innerHTML.",
       "review": "2027-05-09"
     },
     {
       "rule": "xss-unescaped",
       "file": "rust/diagram/src/lib.rs",
       "line": 19,
-      "justification": "Rust doc comment describing mermaid.render() parity — not executable code.",
+      "justification": "Rust doc comment describing mermaid.render() parity \u00e2\u20ac\u201d not executable code.",
       "review": "2027-05-09"
     },
     {
       "rule": "xss-unescaped",
       "file": "website/components/portfolio/related/render.tsx",
       "line": 278,
-      "justification": "dangerouslySetInnerHTML prop — sanitized by the JSX runtime before reaching innerHTML.",
+      "justification": "dangerouslySetInnerHTML prop \u00e2\u20ac\u201d sanitized by the JSX runtime before reaching innerHTML.",
       "review": "2027-05-09"
     },
     {
       "rule": "xss-unescaped",
       "file": "website/components/media/draw-text/dom.ts",
       "line": 104,
-      "justification": "Defended sink: renderContent's tokenizer allowlists phrasing tags only (HTML_PHRASING_TAGS — no scriptable/embedded elements), escapes all text via escapeHtml, and strips on*= handlers plus javascript:/vbscript:/non-image data: URL schemes from attributes via sanitizeAttrString.",
+      "justification": "Defended sink: renderContent's tokenizer allowlists phrasing tags only (HTML_PHRASING_TAGS \u00e2\u20ac\u201d no scriptable/embedded elements), escapes all text via escapeHtml, and strips on*= handlers plus javascript:/vbscript:/non-image data: URL schemes from attributes via sanitizeAttrString.",
       "review": "2027-05-09"
     },
     {
       "rule": "xss-unescaped",
       "file": "website/components/carousel/mentions-deck/render.tsx",
       "line": 94,
-      "justification": "dangerouslySetInnerHTML prop — sanitized by the JSX runtime before reaching innerHTML.",
+      "justification": "dangerouslySetInnerHTML prop \u00e2\u20ac\u201d sanitized by the JSX runtime before reaching innerHTML.",
       "review": "2027-05-09"
     },
     {
       "rule": "xss-unescaped",
       "file": "website/components/carousel/awards-carousel/render.tsx",
       "line": 59,
-      "justification": "dangerouslySetInnerHTML prop — sanitized by the JSX runtime before reaching innerHTML.",
+      "justification": "dangerouslySetInnerHTML prop \u00e2\u20ac\u201d sanitized by the JSX runtime before reaching innerHTML.",
       "review": "2027-05-09"
     },
     {
       "rule": "eval-usage",
       "file": "shared/src/main.ts",
       "line": 105,
-      "justification": "Comment containing the word 'eval (' — documentation, not a call.",
+      "justification": "Comment containing the word 'eval (' \u00e2\u20ac\u201d documentation, not a call.",
       "review": "2027-05-09"
     },
     {
       "rule": "eval-usage",
       "file": "shared/build/es-targets.mjs",
       "line": 17,
-      "justification": "Comment describing the feature-detection probes — the actual new Function calls evaluate static literal snippets, never user input.",
+      "justification": "Comment describing the feature-detection probes \u00e2\u20ac\u201d the actual new Function calls evaluate static literal snippets, never user input.",
       "review": "2027-05-09"
     },
     {
       "rule": "eval-usage",
       "file": "shared/scripts/build/browser-loader.js",
       "line": 31,
-      "justification": "new Function evaluates a static feature-detection literal ('return (code)') at build/boot time — no user-controlled input reaches it.",
+      "justification": "new Function evaluates a static feature-detection literal ('return (code)') at build/boot time \u00e2\u20ac\u201d no user-controlled input reaches it.",
       "review": "2027-05-09"
     },
     {
       "rule": "eval-usage",
       "file": "shared/scripts/build/browser-loader.js",
       "line": 48,
-      "justification": "new Function('return import(\"x\")') — static syntax probe for dynamic-import support, no user input.",
+      "justification": "new Function('return import(\"x\")') \u00e2\u20ac\u201d static syntax probe for dynamic-import support, no user input.",
       "review": "2027-05-09"
     },
     {
       "rule": "next-unsafe-redirect",
       "file": "shared/scripts/serve/preview-h2.mjs",
       "line": 232,
-      "justification": "Local dev preview server only — issues a 301 that appends a trailing slash to the same request path. No scheme/host is taken from input; not shipped to production.",
+      "justification": "Local dev preview server only \u00e2\u20ac\u201d issues a 301 that appends a trailing slash to the same request path. No scheme/host is taken from input; not shipped to production.",
       "review": "2027-05-09"
     },
     {
       "rule": "secret:password-in-url",
       "file": "core/locale/cyrillic-font.ts",
       "line": 25,
-      "justification": "Public Google Fonts css2 stylesheet URL (Fira Sans weights) — contains no credentials; the pattern matched URL parameters, not a password.",
+      "justification": "Public Google Fonts css2 stylesheet URL (Fira Sans weights) \u00e2\u20ac\u201d contains no credentials; the pattern matched URL parameters, not a password.",
       "review": "2027-05-09"
     },
     {
       "rule": "crypto:crypto-hardcoded-key",
       "file": "core/tokens/indexnow.ts",
       "line": 16,
-      "justification": "IndexNow API key is a public domain-verification token by protocol design — it must be served at /{key}.txt so search engines can verify ownership. It grants no access to any system; it only authorizes URL-submission pings for this domain.",
+      "justification": "IndexNow API key is a public domain-verification token by protocol design \u00e2\u20ac\u201d it must be served at /{key}.txt so search engines can verify ownership. It grants no access to any system; it only authorizes URL-submission pings for this domain.",
       "review": "2027-05-09"
     },
     {
       "rule": "crypto:crypto-hardcoded-iv",
       "file": "shared/scripts/i18n/patch-animation-descriptions.js",
       "line": 2711,
-      "justification": "i18n string-table entry (Portuguese 'riv:' key holding 'Referência de Animações') — translation data, not crypto material; pattern matched the 'iv' substring.",
+      "justification": "i18n string-table entry (Portuguese 'riv:' key holding 'Refer\u00c3\u00aancia de Anima\u00c3\u00a7\u00c3\u00b5es') \u00e2\u20ac\u201d translation data, not crypto material; pattern matched the 'iv' substring.",
       "review": "2027-05-09"
     },
     {
       "rule": "crypto:crypto-hardcoded-iv",
       "file": "shared/scripts/i18n/patch-animation-descriptions.js",
       "line": 2818,
-      "justification": "i18n string-table entry ('animacoes' key) — translation data, not crypto material; pattern matched the 'iv' substring.",
+      "justification": "i18n string-table entry ('animacoes' key) \u00e2\u20ac\u201d translation data, not crypto material; pattern matched the 'iv' substring.",
       "review": "2027-05-09"
     },
     {
       "rule": "crypto:crypto-weak-random",
       "file": "website/components/home/about/glitch/fx.ts",
       "line": 230,
-      "justification": "Math.random drives a decorative glitch-hover visual effect — no security context (not tokens, keys, or unguessable identifiers).",
+      "justification": "Math.random drives a decorative glitch-hover visual effect \u00e2\u20ac\u201d no security context (not tokens, keys, or unguessable identifiers).",
       "review": "2027-05-09"
     },
     {
       "rule": "crypto:crypto-weak-random",
       "file": "website/components/home/about/glitch/fx.ts",
       "line": 356,
-      "justification": "Math.random hit-test for the same decorative glitch effect — no security context.",
+      "justification": "Math.random hit-test for the same decorative glitch effect \u00e2\u20ac\u201d no security context.",
       "review": "2027-05-09"
     },
     {
@@ -214,49 +214,105 @@
       "rule": "dep:GHSA-gcqx-w48m-w2h4",
       "file": "yarn.lock",
       "line": 0,
-      "justification": "deepmerge@4.3.1 — no patched release exists (latest is 4.3.1). Dev-only tooling (jest-config, workbox-build via @rollup/plugin-node-resolve) merging static config objects at build/test time; never ships to production and never processes untrusted input. Mirrors security-exceptions.json.",
+      "justification": "deepmerge@4.3.1 \u00e2\u20ac\u201d no patched release exists (latest is 4.3.1). Dev-only tooling (jest-config, workbox-build via @rollup/plugin-node-resolve) merging static config objects at build/test time; never ships to production and never processes untrusted input. Mirrors security-exceptions.json.",
       "review": "2027-05-09"
     },
     {
       "rule": "xss-unescaped",
       "file": "experiments/docs/mermaid.ts",
       "line": 178,
-      "justification": "renderDiagram output is SVG produced by our own Rust/WASM diagram crate — every label/text node passes through esc() (XML-escapes &<>\"'), there is no foreignObject/htmlLabel path, and the mermaid source is first-party authored docs markdown.",
+      "justification": "renderDiagram output is SVG produced by our own Rust/WASM diagram crate \u00e2\u20ac\u201d every label/text node passes through esc() (XML-escapes &<>\"'), there is no foreignObject/htmlLabel path, and the mermaid source is first-party authored docs markdown.",
       "review": "2027-05-09"
     },
     {
       "rule": "xss-unescaped",
       "file": "experiments/docs/mermaid.ts",
       "line": 237,
-      "justification": "Same defended sink as :178 — own WASM renderer with escaped text output over first-party diagram source.",
+      "justification": "Same defended sink as :178 \u00e2\u20ac\u201d own WASM renderer with escaped text output over first-party diagram source.",
       "review": "2027-05-09"
     },
     {
       "rule": "xss-unescaped",
       "file": "experiments/docs/Docs.tsx",
       "line": 781,
-      "justification": "payload.html is build-time generated markup from repo files (rendered markdown, JSON trees, pre-sanitized HTML reports) served same-origin — first-party content; the report pipeline's own sanitizer strips helper scripts, and the JSX sanitizer is bypassed intentionally to preserve <pre>/<table>/<style>.",
+      "justification": "payload.html is build-time generated markup from repo files (rendered markdown, JSON trees, pre-sanitized HTML reports) served same-origin \u00e2\u20ac\u201d first-party content; the report pipeline's own sanitizer strips helper scripts, and the JSX sanitizer is bypassed intentionally to preserve <pre>/<table>/<style>.",
       "review": "2027-05-09"
     },
     {
       "rule": "privacy:privacy-no-consent",
       "file": "experiments/docs/telemetry.ts",
       "line": 89,
-      "justification": "gtag('event') only executes when window.gtag exists — the real gtag.js + Clarity tags are injected by initAnalytics() exclusively after cookie consent (scheduleAnalytics trigger). Pre-consent the dataLayer shim queues locally and is never flushed; declining consent means the tags never load.",
+      "justification": "gtag('event') only executes when window.gtag exists \u00e2\u20ac\u201d the real gtag.js + Clarity tags are injected by initAnalytics() exclusively after cookie consent (scheduleAnalytics trigger). Pre-consent the dataLayer shim queues locally and is never flushed; declining consent means the tags never load.",
       "review": "2027-05-09"
     },
     {
       "rule": "dep:GHSA-g3hv-75wg-m249",
       "file": "yarn.lock",
       "line": 0,
-      "justification": "minimatch@10.2.5 is pinned for typedoc@0.28.20 (latest upstream) which declares minimatch@^10.2.5 — v11 is API-incompatible and no 10.x patch exists (fixed: 11.0.1). Dev-only docs-generation dependency; the DoS vector needs attacker-controlled glob patterns and typedoc only globs this repo's own source at docs-build time. Never ships to production.",
+      "justification": "minimatch@10.2.5 is pinned for typedoc@0.28.20 (latest upstream) which declares minimatch@^10.2.5 \u00e2\u20ac\u201d v11 is API-incompatible and no 10.x patch exists (fixed: 11.0.1). Dev-only docs-generation dependency; the DoS vector needs attacker-controlled glob patterns and typedoc only globs this repo's own source at docs-build time. Never ships to production.",
       "review": "2027-05-09"
     },
     {
       "rule": "dep:GHSA-fc5q-39xc-vjpf",
       "file": "yarn.lock",
       "line": 0,
-      "justification": "picomatch 2.3.2/4.0.5/4.0.7 — no patched release exists (vulnerable <=4.0.7, latest published is 4.0.7). Dev-only reach: vite (build), stylelint→micromatch (lint), jest→anymatch (test). The ReDoS needs an attacker-controlled extglob pattern; all three consumers glob this repo's own static config patterns at build/lint/test time, never untrusted input, and picomatch never ships in the production bundle.",
+      "justification": "picomatch 2.3.2/4.0.5/4.0.7 \u00e2\u20ac\u201d no patched release exists (vulnerable <=4.0.7, latest published is 4.0.7). Dev-only reach: vite (build), stylelint\u00e2\u2020\u2019micromatch (lint), jest\u00e2\u2020\u2019anymatch (test). The ReDoS needs an attacker-controlled extglob pattern; all three consumers glob this repo's own static config patterns at build/lint/test time, never untrusted input, and picomatch never ships in the production bundle.",
+      "review": "2027-05-09"
+    },
+    {
+      "rule": "xss-unescaped",
+      "file": "experiments/docs/Docs.tsx",
+      "line": 816,
+      "justification": "Docs portal payload HTML is first-party build output generated by shared/scripts/build/docs/* from this repository's markdown, source and reports. The runtime fetch is same-origin static hosting content; using the JSX sanitizer would strip required report/document markup (pre, table, style, svg), as documented at the sink. No user-supplied HTML reaches this path.",
+      "review": "2027-05-09"
+    },
+    {
+      "rule": "dep:GHSA-c859-jr93-m5j4",
+      "file": "yarn.lock",
+      "line": 0,
+      "justification": "minimatch@10.2.6 is pinned for typedoc@0.28.20 (latest upstream), whose minimatch 10 API usage has no patched 10.x release; fixed releases are 11.x and API-incompatible with typedoc. Dev-only docs generation globs this repository's own static source paths, never attacker-controlled glob input, and does not ship in production.",
+      "review": "2027-05-09"
+    },
+    {
+      "rule": "headers:header-no-csp",
+      "file": "vite.config.js",
+      "line": 0,
+      "justification": "The finding targets the local Vite development server. Production security headers are authoritative in firebase.json hosting headers, including Content-Security-Policy; localhost development CSP would break Vite HMR and is not the deployed trust boundary.",
+      "review": "2027-05-09"
+    },
+    {
+      "rule": "headers:header-no-hsts",
+      "file": "vite.config.js",
+      "line": 0,
+      "justification": "The finding targets the local Vite development server. HSTS is meaningful only on HTTPS production origins and is set in firebase.json hosting headers; localhost development uses plain HTTP.",
+      "review": "2027-05-09"
+    },
+    {
+      "rule": "headers:header-no-xframe",
+      "file": "vite.config.js",
+      "line": 0,
+      "justification": "The finding targets the local Vite development server. Production X-Frame-Options is set in firebase.json hosting headers; localhost development framing policy is not the deployed trust boundary.",
+      "review": "2027-05-09"
+    },
+    {
+      "rule": "headers:header-no-xcontent-type",
+      "file": "vite.config.js",
+      "line": 0,
+      "justification": "The finding targets the local Vite development server. Production X-Content-Type-Options is set in firebase.json hosting headers.",
+      "review": "2027-05-09"
+    },
+    {
+      "rule": "headers:header-no-referrer-policy",
+      "file": "vite.config.js",
+      "line": 0,
+      "justification": "The finding targets the local Vite development server. Production Referrer-Policy is set in firebase.json hosting headers.",
+      "review": "2027-05-09"
+    },
+    {
+      "rule": "headers:header-no-permissions-policy",
+      "file": "vite.config.js",
+      "line": 0,
+      "justification": "The finding targets the local Vite development server. Production Permissions-Policy is set in firebase.json hosting headers.",
       "review": "2027-05-09"
     }
   ]
