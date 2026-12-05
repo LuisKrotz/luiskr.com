@@ -1,6 +1,6 @@
 {
   "name": "luiskr.com",
-  "version": "5.3.27",
+  "version": "5.3.28",
   "private": true,
   "workspaces": [
     "shared",
