@@ -13,6 +13,13 @@
       "severity": "high",
       "justification": "No patched release exists (vulnerable <=4.0.7, fixed: none). Present only inside dev tooling — vite, jest, stylelint, sass's @parcel/watcher, and rollup/tinyglobby plugin chains — matching glob patterns against our own static file lists at build/test time. Never reaches the production bundle and never processes attacker-controlled glob input, so the repeated-extglob ReDoS has no untrusted trigger path.",
       "review": "2027-05-09"
+    },
+    {
+      "package": "glob",
+      "advisory": "GHSA-c6wh-w8c3-cv3g",
+      "severity": "high",
+      "justification": "glob@7.2.3 is required by @electron/asar@3.4.1, pinned exactly by app-builder-lib; no patched 7.x release exists and glob 14 is API-incompatible with asar's promisified callback use. Dev-only Electron packaging tooling crawls maintainer-controlled build paths whose checkout roots contain no braces, so the absolute-ignore bypass has no trigger path here and never ships in the production bundle.",
+      "review": "2027-06-11"
     }
   ]
 }
