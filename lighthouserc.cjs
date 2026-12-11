@@ -15,12 +15,7 @@ module.exports = {
       settings: {
         // The preview uses a self-signed localhost cert; the page under
         // audit is identical, only the transport auth check is relaxed.
-        // CI runners can restrict the unprivileged user namespaces Chrome's
-        // sandbox needs, so CI-only launches opt out of that sandbox; the
-        // audit browser still only opens first-party localhost pages.
-        chromeFlags: ['--ignore-certificate-errors', process.env.CI ? '--no-sandbox' : '']
-          .filter(Boolean)
-          .join(' '),
+        chromeFlags: '--ignore-certificate-errors',
       },
       url: [
         'https://localhost:4173/',
