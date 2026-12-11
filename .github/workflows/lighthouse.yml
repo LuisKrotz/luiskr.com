@@ -26,6 +26,13 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
+      # ubuntu-latest does not provide a chrome-launcher-discoverable browser
+      # here, and the transitive puppeteer package does not guarantee its
+      # postinstall download. Install the pinned Chrome explicitly;
+      # lighthouse-parallel.mjs exposes it through CHROME_PATH when present.
+      - name: Install Chrome for Lighthouse
+        run: node node_modules/puppeteer/lib/puppeteer/node/cli.js browsers install chrome
+
       # yarn lighthouse already runs the production build (prebuild →
       # verify gate → vite build) before lhci autorun.
       # LHCI_GITHUB_APP_TOKEN comes from the repo Actions secret — installing
