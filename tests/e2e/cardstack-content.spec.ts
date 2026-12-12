@@ -19,8 +19,6 @@ const CARD_DESC = '.card-stack-card-info-desc'
 const NEXT = '.card-stack-next'
 const PREV = '.card-stack-prev'
 const DECK = '.card-stack-deck'
-/** In-card description writers render through <draw-text text="…">. */
-const DESC_WRITER = `${CARD_DESC} draw-text`
 
 /**
  * Attaches pageerror/console collectors and returns the shared bag — every
@@ -50,10 +48,10 @@ const gotoDeck = async (page: Page): Promise<void> => {
 }
 
 /**
- * Per-card copy snapshot: title text, the desc writer's `text` attribute, and
- * whether the info column is actually visible (stacked tiers render it; fan
- * tiers hide it by authored design). Read in one evaluate to keep the frame
- * consistent.
+ * Per-card copy snapshot: title text, the in-card plain-text description,
+ * and whether the info column is actually visible (stacked tiers render it;
+ * fan tiers hide it by authored design). Read in one evaluate to keep the
+ * frame consistent.
  * @param card Card locator.
  * @returns Title/desc copy plus visibility flags.
  */
@@ -61,12 +59,12 @@ const cardCopy = (card: Locator) =>
   card.evaluate((el) => {
     const info = el.querySelector('.card-stack-card-info')
     const title = el.querySelector('.card-stack-card-info-title')
-    const writer = el.querySelector('.card-stack-card-info-desc draw-text')
+    const desc = el.querySelector('.card-stack-card-info-desc')
     const infoStyle = info ? getComputedStyle(info) : null
 
     return {
       title: title?.textContent?.trim() ?? '',
-      desc: writer?.getAttribute('text')?.trim() ?? '',
+      desc: desc?.textContent?.trim() ?? '',
       infoVisible:
         !!infoStyle &&
         infoStyle.display !== 'none' &&
@@ -89,7 +87,7 @@ test.describe('Card-stack mobile content contract', () => {
     for (let i = 0; i < count; i++) {
       const copy = await cardCopy(cards.nth(i))
 
-      // The regression: cards mounted empty writers and behind cards were
+      // The regression: cards mounted with empty copy and behind cards were
       // actively emptied — a card crossed the pile as image-only, then copy
       // popped in and relaid it out. Copy must be present from first paint.
       expect(copy.title, `card ${i} title`).not.toBe('')
@@ -108,7 +106,7 @@ test.describe('Card-stack mobile content contract', () => {
 
     // On stacked tiers the front card's info column must be painted — the
     // reported bug was the whole pile showing media with zero copy. The
-    // in-card writer enters through a light fade (draw animations are
+    // in-card summary is plain text from first paint (draw animations are
     // desktop-only), so visibility is polled rather than sampled once.
     const assertFrontCopy = async (step: string) => {
       const front = page.locator(CARD_ACTIVE).first()

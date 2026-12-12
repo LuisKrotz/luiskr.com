@@ -84,7 +84,7 @@ const upgradeAudit = (page: Page) =>
             const r = el.getBoundingClientRect()
             const cs = getComputedStyle(el)
 
-            // Fixed-position hosts (app-nav, cookie-banner) are legitimately
+            // Fixed-position hosts (app-nav, stats-hud) are legitimately
             // 0×0 — the visible box lives on a fixed descendant, so the audit
             // checks the deepest rendered box, not the host's own rect.
             const deepSize = (root: Element | ShadowRoot): number => {
