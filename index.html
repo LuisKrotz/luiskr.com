@@ -487,6 +487,7 @@
       // `browser` to a single engine name for the `is_<browser>`
       // document class.
       const clarityId = 'z4x46kty5o',
+        clarityHosts = ['luiskr.com', 'www.luiskr.com'],
         logoClass = 'show-logo',
         isOpera =
           (!!window.opr && !!opr.addons) ||
@@ -530,10 +531,14 @@
             ? ' system_iOS'
             : ' system-other'
       }
-      // One-shot Clarity bootstrap — the async tag stays off the critical
-      // path, and _clarityLoaded guards against double injection.
-      // window.clarity is the command queue the remote tag hydrates.
+      // One-shot production Clarity bootstrap — the async tag stays off the
+      // critical path, _clarityLoaded guards against double injection, and
+      // local/preview hostnames never emit analytics traffic or third-party
+      // console noise. window.clarity is the command queue the remote tag
+      // hydrates.
       function initClarity() {
+        if (clarityHosts.indexOf(window.location.hostname) === -1) return
+
         if (!window._clarityLoaded) {
           window._clarityLoaded = !0
           ;(function (c, l, a, r, i, t, y) {
