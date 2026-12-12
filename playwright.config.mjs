@@ -4,7 +4,11 @@ import { WEBKIT_DEVICES, CHROMIUM_DEVICES, TOUCH_DESKTOP_DEVICES } from './tests
 export default defineConfig({
   testDir: './tests/e2e',
   timeout: 90000,
-  workers: 2,
+  // CI shards run one browser at a time: the 3.5s boot-overlay contract is a
+  // wall-clock assertion, and a second concurrent WebKit instance on the
+  // hosted runner can starve it enough to turn real-device headroom into a
+  // false failure. Local runs keep two workers for iteration speed.
+  workers: process.env.CI ? 1 : 2,
   // Absorbs browser-scheduler flakes (WebKit on the largest viewports races
   // the 3.5s overlay budget under parallel CPU contention); assertions are
   // unchanged — a retry still has to pass the same checks.

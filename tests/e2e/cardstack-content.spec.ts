@@ -10,6 +10,8 @@
  */
 import { test, expect, type Page, type Locator } from '@playwright/test'
 
+import { CARD_STACK_TIERS } from '../../core/tokens/motion/card-stack'
+
 /** Card-stack deck selectors — mirror CARD_STACK_CLASSES / CARD_STACK_SELECTORS. */
 const CARD = '.card-stack-card'
 const CARD_ACTIVE = '.card-stack-card--active'
@@ -45,6 +47,31 @@ const collectErrs = (page: Page): string[] => {
 const gotoDeck = async (page: Page): Promise<void> => {
   await page.goto('/', { waitUntil: 'domcontentloaded' })
   await page.locator(CARD).first().waitFor({ state: 'attached', timeout: 30000 })
+}
+
+/**
+ * Whether the responsive tier selected for a viewport paints copy inside the
+ * card. The motion tokens are the same source of truth the deck uses; the
+ * predicate is evaluated before mounting because production minification
+ * intentionally obscures the live tier object's token-member names.
+ * @param vw Viewport width px.
+ * @param vh Viewport height px.
+ * @returns True when the matching tier carries in-card project copy.
+ */
+const viewportHasInCardCopy = (vw: number, vh: number): boolean => {
+  const last = CARD_STACK_TIERS.length - 1
+
+  for (let i = 0; i < last; i++) {
+    const tier = CARD_STACK_TIERS[i]
+
+    if (vw >= tier.MIN_VW && (!tier.PORTRAIT || vh > vw)) {
+      return 'IN_CARD_INFO' in tier && tier.IN_CARD_INFO
+    }
+  }
+
+  const tier = CARD_STACK_TIERS[last]
+
+  return 'IN_CARD_INFO' in tier && tier.IN_CARD_INFO
 }
 
 /**
@@ -98,13 +125,18 @@ test.describe('Card-stack mobile content contract', () => {
   test('front card keeps visible copy — and still has it after each nav', async ({
     page,
     isMobile,
+    viewport,
   }) => {
     test.skip(!isMobile, 'in-card copy column only renders on stacked (touch) tiers')
+    test.skip(
+      !viewport || !viewportHasInCardCopy(viewport.width, viewport.height),
+      'fan and 1024–1279 landscape tiers intentionally hide in-card copy'
+    )
 
     collectErrs(page)
     await gotoDeck(page)
 
-    // On stacked tiers the front card's info column must be painted — the
+    // On stacked copy tiers the front card's info column must be painted — the
     // reported bug was the whole pile showing media with zero copy. The
     // in-card summary is plain text from first paint (draw animations are
     // desktop-only), so visibility is polled rather than sampled once.
