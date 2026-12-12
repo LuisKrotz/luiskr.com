@@ -86,13 +86,6 @@
     },
     {
       "rule": "xss-unescaped",
-      "file": "website/components/feedback/CookieBanner.tsx",
-      "line": 238,
-      "justification": "dangerouslySetInnerHTML prop \u00e2\u20ac\u201d sanitized by the JSX runtime before reaching innerHTML.",
-      "review": "2027-05-09"
-    },
-    {
-      "rule": "xss-unescaped",
       "file": "rust/diagram/src/lib.rs",
       "line": 19,
       "justification": "Rust doc comment describing mermaid.render() parity \u00e2\u20ac\u201d not executable code.",
@@ -236,13 +229,6 @@
       "file": "experiments/docs/Docs.tsx",
       "line": 781,
       "justification": "payload.html is build-time generated markup from repo files (rendered markdown, JSON trees, pre-sanitized HTML reports) served same-origin \u00e2\u20ac\u201d first-party content; the report pipeline's own sanitizer strips helper scripts, and the JSX sanitizer is bypassed intentionally to preserve <pre>/<table>/<style>.",
-      "review": "2027-05-09"
-    },
-    {
-      "rule": "privacy:privacy-no-consent",
-      "file": "experiments/docs/telemetry.ts",
-      "line": 89,
-      "justification": "gtag('event') only executes when window.gtag exists \u00e2\u20ac\u201d the real gtag.js + Clarity tags are injected by initAnalytics() exclusively after cookie consent (scheduleAnalytics trigger). Pre-consent the dataLayer shim queues locally and is never flushed; declining consent means the tags never load.",
       "review": "2027-05-09"
     },
     {
