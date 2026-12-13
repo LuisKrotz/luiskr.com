@@ -1,6 +1,8 @@
 import { defineConfig } from '@playwright/test'
 import { WEBKIT_DEVICES, CHROMIUM_DEVICES, TOUCH_DESKTOP_DEVICES } from './tests/e2e/devices.mjs'
 
+const PREVIEW_URL = process.env.PREVIEW_URL || 'https://localhost:4173'
+
 export default defineConfig({
   testDir: './tests/e2e',
   timeout: 90000,
@@ -14,12 +16,16 @@ export default defineConfig({
   // unchanged — a retry still has to pass the same checks.
   retries: process.env.CI ? 2 : 1,
   reporter: [['list']],
-  use: { baseURL: process.env.PREVIEW_URL || 'http://localhost:4173', trace: 'retain-on-failure' },
+  use: { baseURL: PREVIEW_URL, ignoreHTTPSErrors: true, trace: 'retain-on-failure' },
   webServer: process.env.PREVIEW_URL
     ? undefined
     : {
-        command: 'yarn preview --port 4173 --strictPort',
-        url: 'http://localhost:4173',
+        // Firebase Hosting negotiates HTTP/2 + brotli; vite preview's
+        // HTTP/1.1/raw-byte serving serializes the module graph into a
+        // waterfall no production visitor ever sees.
+        command: 'node shared/scripts/serve/preview-h2.mjs 4173',
+        url: PREVIEW_URL,
+        ignoreHTTPSErrors: true,
         reuseExistingServer: true,
         timeout: 120000,
       },
