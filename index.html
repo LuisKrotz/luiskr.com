@@ -86,10 +86,6 @@
     <link rel="dns-prefetch" href="https://luiskr-com.firebaseio.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://gravatar.com" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Jost:wght@100..900&family=Oswald:wght@200..700&family=Zilla+Slab:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap"
-    />
 
     <!-- Icons + manifest (served from /assets/icons via meta rewrites) -->
     <link rel="icon" type="image/svg+xml" href="/assets/icons/favicon.svg" />
@@ -109,6 +105,40 @@
         // Route sniffing: /ru/* uses Fira Sans (cyrillic coverage).
         var isRu = /^\/ru(\/|$)/.test(location.pathname)
         var head = document.head
+
+        // The shared UI/copy families are genuinely needed, but their
+        // multi-family stylesheet must not hold first paint hostage on
+        // slow networks. Preload it as a non-blocking style resource and
+        // promote it to a stylesheet as soon as it arrives; font-display
+        // already controls the face swap itself.
+        var uiCss = document.createElement('link')
+        uiCss.rel = 'preload'
+        uiCss.as = 'style'
+        uiCss.href =
+          'https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Jost:wght@100..900&family=Oswald:wght@200..700&family=Zilla+Slab:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap'
+        uiCss.onload = function () {
+          uiCss.onload = null
+          uiCss.rel = 'stylesheet'
+
+          // Google Fonts otherwise discovers each face only when painted
+          // text first matches it — under a cold boot that starts the
+          // woff2 fetches after the app mount and the late swap is a
+          // measurable layout shift. Once the face CSS is live, warm the
+          // latin copy families explicitly; no URL is hardcoded, so the
+          // stylesheet remains the single source of font versions/subsets.
+          if (document.fonts && document.fonts.load) {
+            var warmFamilies = ['Fira Code', 'Jost', 'Oswald', 'Zilla Slab']
+            for (var fi = 0; fi < warmFamilies.length; fi++) {
+              document.fonts.load('1em "' + warmFamilies[fi] + '"', 'A')
+            }
+
+            // Project copy's italic 500 Zilla face is a distinct font file;
+            // warming only the family defaults to normal 400 and leaves the
+            // late italic swap as a measured CLS event.
+            document.fonts.load('italic 500 1em "Zilla Slab"', 'A')
+          }
+        }
+        head.appendChild(uiCss)
 
         // Emits a cross-origin font preload <link> into <head>.
         var preload = function (href) {

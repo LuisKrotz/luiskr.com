@@ -31,7 +31,7 @@
       "review": "2027-01-20"
     },
     {
-      "pattern": "^(app~index|app|index(-wide)?)$",
+      "pattern": "^(app~index(~cms)?|app|index(-wide)?)$",
       "kind": "css",
       "reason": "The document stylesheet monolith is one atomic cascade — the cumulative index-<class>-* sheets (all under cap) are the runtime delivery; this file is vite's emitted entry asset, kept on disk for the service-worker precache manifest and the <noscript> full-sheet fallback. It cannot be divided further without reordering the cascade — the cap guards growth on an unsplittable unit.",
       "review": "2027-01-20"
@@ -58,6 +58,12 @@
       "pattern": "^app~(index|Home|Sitemap|SpacePlayground|PreferencesModal~LangDialog)(~|$)",
       "kind": "js",
       "reason": "Shared-import route chunks whose bulk is the compiled internals ?tiers sheet (internal-title/.project plus the magazine print cascade) — vite co-bundles the cascade-ordered adoptedStylesheet module into whichever route chunks mount internal-page components. None appear in dist/index.html: all are lazy per-route/per-dialog fetches off the critical path, and splitting would only reorder the same cascade (see app~Legal above).",
+      "review": "2027-05-11"
+    },
+    {
+      "pattern": "^app~SearchModal~PreferencesModal~LangDialog$",
+      "kind": "js",
+      "reason": "Lazy dialog shared chunk whose bulk is the compiled internal-pages ?inline SCSS cascade (measured by the presence of the internal-title/project/print rules) plus the search/preferences/language dialog logic. It is absent from dist/index.html and loads only when one of those dialogs is opened; splitting would reorder the same cascade-ordered stylesheet module or duplicate shared dialog code. The cap guards growth on this unsplittable cascade-dominated unit.",
       "review": "2027-05-11"
     }
   ]

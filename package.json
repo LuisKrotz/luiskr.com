@@ -1,6 +1,6 @@
 {
   "name": "luiskr.com",
-  "version": "5.4.2",
+  "version": "5.4.3",
   "private": true,
   "workspaces": [
     "shared",
@@ -81,7 +81,7 @@
     "lint:fix": "eslint shared core website cms experiments --fix --max-warnings=0",
     "format": "prettier --write \"**/*.{js,mjs,cjs,ts,tsx,scss,css,json,md,yml,yaml,html}\" --ignore-unknown",
     "release": "yarn version:patch && yarn build",
-    "deploy": "yarn release && firebase deploy",
+    "deploy": "firebase deploy",
     "version:patch": "yarn version --patch --no-git-tag-version && node shared/scripts/build/stamp-version.mjs --sync",
     "version:minor": "yarn version --minor --no-git-tag-version && node shared/scripts/build/stamp-version.mjs --sync",
     "version:major": "yarn version --major --no-git-tag-version && node shared/scripts/build/stamp-version.mjs --sync",
