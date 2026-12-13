@@ -224,6 +224,24 @@
         ]
       },
       {
+        "source": "/",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=0, must-revalidate"
+          }
+        ]
+      },
+      {
+        "source": "**/!(*.*)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=0, must-revalidate"
+          }
+        ]
+      },
+      {
         "source": "/!(docs)/**/*.md",
         "headers": [
           {
@@ -580,6 +598,10 @@
       {
         "source": "/.well-known/ai-catalog.json",
         "destination": "/meta/.well-known/ai-catalog.json"
+      },
+      {
+        "source": "/.well-known/ard.json",
+        "destination": "/meta/.well-known/ard.json"
       },
       {
         "source": "/.well-known/api-catalog",
