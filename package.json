@@ -105,7 +105,7 @@
     "test:mobile:unit": "TEST_MOBILE=1 yarn workspace @luiskr/shared test bundle-safety mobile-resilience && yarn workspace @luiskr/website test custom-elements-lifecycle"
   },
   "dependencies": {
-    "firebase": "^13.0.0",
+    "firebase": "^13.5.0",
     "three": "0.184.0"
   },
   "optionalDependencies": {
@@ -138,11 +138,18 @@
     "**/workbox-build/glob": "14.0.6",
     "**/test-exclude/glob": "14.0.6",
     "**/mythos-agent/glob": "14.0.6",
-    "**/typescript-estree/minimatch": "11.0.8",
+    "**/typescript-estree/minimatch": "11.0.13",
     "typedoc/minimatch": "10.2.5",
-    "**/app-builder-lib/minimatch": "11.0.8",
-    "**/@electron/universal/minimatch": "11.0.8",
-    "**/test-exclude/minimatch": "11.0.8"
+    "**/app-builder-lib/minimatch": "11.0.13",
+    "**/@electron/universal/minimatch": "11.0.13",
+    "**/test-exclude/minimatch": "11.0.13",
+    "**/websocket-driver": "^0.8.3",
+    "**/tar": "^8.0.2",
+    "**/terser": "^5.51.4",
+    "**/cross-spawn": "^7.1.2",
+    "**/ws": "^8.23.0",
+    "**/@electron/asar": "^4.3.4",
+    "**/@electron/universal": "^3.0.6"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
