@@ -11,7 +11,8 @@
       "firebase.json",
       "**/.*",
       "!**/.well-known/**",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "**/*.map"
     ],
     "headers": [
       {
@@ -19,7 +20,7 @@
         "headers": [
           {
             "key": "Strict-Transport-Security",
-            "value": "max-age=31536000; includeSubDomains"
+            "value": "max-age=63072000; includeSubDomains; preload"
           },
           {
             "key": "X-Content-Type-Options",
@@ -43,7 +44,7 @@
           },
           {
             "key": "Permissions-Policy",
-            "value": "camera=(), microphone=(), geolocation=()"
+            "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
           },
           {
             "key": "Content-Signal",
@@ -52,6 +53,10 @@
           {
             "key": "Content-Security-Policy",
             "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://www.googletagmanager.com https://apis.google.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://storage.googleapis.com https://flagcdn.com https://gravatar.com https://www.gravatar.com https://secure.gravatar.com https://www.google-analytics.com https://*.google-analytics.com https://www.google.com https://www.google.com.br https://*.google.com.br https://*.clarity.ms https://c.bing.com; connect-src 'self' https://luiskr-com.firebaseio.com wss://luiskr-com.firebaseio.com https://*.googleapis.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://flagcdn.com https://gravatar.com https://www.gravatar.com https://*.clarity.ms https://c.bing.com; media-src 'self' blob: https://storage.googleapis.com; worker-src 'self' blob:; frame-src 'self' https://accounts.google.com https://*.firebaseapp.com; frame-ancestors 'self'; form-action 'self'; base-uri 'self'; manifest-src 'self'; object-src 'none'"
+          },
+          {
+            "key": "Cross-Origin-Resource-Policy",
+            "value": "same-origin"
           }
         ]
       },
