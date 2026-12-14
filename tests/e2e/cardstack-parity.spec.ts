@@ -2,7 +2,7 @@
  * @file cardstack-parity.spec.ts
  * @description Dev-server vs production-build parity contract — "every
  * subpixel needs to behave the same, and look the same" between `vite dev`
- * and `vite preview` on the same device profile. Covers the homepage deck,
+ * and the production HTTP/2 preview on the same device profile. Covers the homepage deck,
  * one project-internals page, and one legal page on BOTH servers in the
  * same test. The homepage check waits for the deck's fully settled end state,
  * then compares (a) every card's computed transform + subpixel bounding
@@ -43,6 +43,9 @@ const RELATED_HIGH = 'related-list-img--high'
 
 /** Dev server origin — the comparison baseline against the preview build. */
 const DEV_URL = process.env.DEV_URL || 'http://localhost:5199'
+
+/** Production-preview origin — mirrors config's HTTP/2/TLS server default. */
+const PREVIEW_ORIGIN = 'https://localhost:4173'
 
 /**
  * Shadow-piercing DOM helpers, serialized into page.evaluate calls. The
@@ -453,7 +456,7 @@ const capture = async (
   baseURL: string,
   contextOpts: Parameters<Browser['newContext']>[0]
 ): Promise<{ geom: DeckSnapshot; shot: Buffer }> => {
-  const context = await browser.newContext(contextOpts)
+  const context = await browser.newContext({ ignoreHTTPSErrors: true, ...contextOpts })
   const page = await context.newPage()
 
   try {
@@ -1298,7 +1301,7 @@ const captureView = async (
   route: (typeof ROUTES)[number],
   contextOpts: Parameters<Browser['newContext']>[0]
 ): Promise<{ geom: unknown; shots: Buffer[] }> => {
-  const context = await browser.newContext(contextOpts)
+  const context = await browser.newContext({ ignoreHTTPSErrors: true, ...contextOpts })
   const page = await context.newPage()
 
   try {
@@ -1413,7 +1416,7 @@ test.describe('Dev/prod pixel parity', () => {
       reducedMotion: 'reduce' as const,
     }
 
-    const prod = await capture(browser, baseURL || 'http://localhost:4173', contextOpts)
+    const prod = await capture(browser, baseURL || PREVIEW_ORIGIN, contextOpts)
     const dev = await capture(browser, DEV_URL, contextOpts)
 
     // Every subpixel identical — computed transforms and float bounding
@@ -1486,12 +1489,7 @@ test.describe('Dev/prod pixel parity', () => {
         userAgent,
       }
 
-      const prod = await captureView(
-        browser,
-        baseURL || 'http://localhost:4173',
-        route,
-        contextOpts
-      )
+      const prod = await captureView(browser, baseURL || PREVIEW_ORIGIN, route, contextOpts)
       const dev = await captureView(browser, DEV_URL, route, contextOpts)
 
       // Every subpixel identical — DOM shape (path keys) and per-key rects

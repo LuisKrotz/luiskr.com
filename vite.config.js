@@ -39,12 +39,13 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 /**
  * Chunk size budgets. The hard caps are enforced on the MINIFIED output by
- * shared/scripts/verify/chunk-budget.mjs — JS ≤ 50 KiB, CSS ≤ 5 KiB per file
- * — with ~10 KiB JS / ~3 KiB CSS as the preferred sizes. Rolldown's
- * codeSplitting sizes measure SOURCE bytes before terser; measured minified
- * output lands at ~0.6–0.95× of source (template/string-heavy modules barely
- * shrink), so a 48 KiB source cap keeps every chunk under the 50 KiB
- * minified hard cap. The previous 32 KiB source cap emitted ~90 tiny
+ * shared/scripts/verify/chunk-budget.mjs — JS ≤ 50 KiB, CSS ≤ 32 KiB per
+ * file — with ~10 KiB JS / ~8 KiB CSS as the preferred sizes. Rolldown's
+ * codeSplitting sizes measure SOURCE bytes before terser. Minified output
+ * usually lands below source size, but inline-SCSS modules can exceed it
+ * because the compiled cascade string survives minification nearly verbatim;
+ * those lazy cascade-dominated exceptions stay explicit in
+ * chunk-budget-exceptions.json. The previous 32 KiB source cap emitted ~90 tiny
  * `app-*.js` requests; on slow-4G each request costs a full RTT of
  * handshake+request latency and the critical request chain measured
  * 3.3–6.4 s, so the budget now trades request count for chunk size inside
@@ -60,13 +61,22 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const CHUNK_MAX_SOURCE_BYTES = 48 * 1024
 
 /**
- * Entry modulepreload cap — the number of `<link rel="modulepreload">`
- * hints emitted per HTML input. The static closure is ~60 chunks; only
- * the shallowest need a nav-start hint (the intro veil covers the
- * viewport until mount, so deeper chunks fetch through normal import
- * discovery inside the same deadline).
+ * Entries-aware subgroup merge floor. The route-overlap matrix otherwise
+ * fragments the mandatory app graph into ~77 chunks of only a few KiB each;
+ * merging subgroups below this source-size floor keeps the lazy-route
+ * overfetch bounded while collapsing that request storm into HTTP/2-sized
+ * parallel chunks. The 48 KiB max-size cap above still applies after merges.
  */
-const MODULEPRELOAD_MAX = 8
+const CHUNK_MERGE_SOURCE_BYTES = 8 * 1024
+
+/**
+ * Entry modulepreload cap — the number of `<link rel="modulepreload">`
+ * hints emitted per HTML input. After subgroup merging the static closure is
+ * ~51 required chunks; advertising them together avoids the measured
+ * multi-round boot waterfall. The cap only bounds pathological future graph
+ * growth.
+ */
+const MODULEPRELOAD_MAX = 96
 
 /**
  * Modules that must remain inside their own `index`/`cms` entry chunks —
@@ -864,13 +874,13 @@ export default defineConfig(({ command }) => {
       mangle: terserMangle,
       format: terserFormat,
     },
-    // Entry-preload cap: the full static closure fans out to ~60
-    // modulepreload hints, and every one floods the nav-start queue ahead
-    // of the LCP-critical bytes (font, stylesheet, hero) — while the intro
-    // veil covers the viewport until mount anyway, so nothing needs the
-    // tail of the graph EARLY. Keep the first deps (rolldown emits them
-    // shallowest-first) and let the rest resolve through import
-    // discovery; the veil's mount deadline makes the deeper waves free.
+    // Entry-preload cap: the full static closure fans out to ~77 tiny
+    // modulepreload hints. Serving only the first few serializes the rest
+    // through import discovery and was measured as a multi-second boot
+    // waterfall before the home cardstack could even mount. The compressed
+    // closure is small and every static dependency is required for mount,
+    // so advertise all of it up front; the cap only prevents a pathological
+    // future graph from emitting an unbounded head.
     modulePreload: isDefault
       ? {
           polyfill: true,
@@ -1003,6 +1013,7 @@ export default defineConfig(({ command }) => {
               // gets preloaded + evaluated before first paint (~220KB+
               // of ?inline SCSS strings alone measured that way).
               entriesAware: true,
+              entriesAwareMergeThreshold: CHUNK_MERGE_SOURCE_BYTES,
               maxSize: CHUNK_MAX_SOURCE_BYTES,
               priority: 0,
             },

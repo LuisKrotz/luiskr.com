@@ -29,18 +29,69 @@ const watch = (page: Page): Watch => {
   return w
 }
 
-const overlayRetired = (page: Page) =>
-  page.waitForFunction(
-    () => {
-      const el = document.querySelector('.intro-loader, intro-loader') as HTMLElement | null
+const overlayRetired = async (page: Page) => {
+  try {
+    await page.waitForFunction(
+      () => {
+        const el = document.querySelector('.intro-loader, intro-loader') as HTMLElement | null
 
-      return (
-        !el || getComputedStyle(el).opacity === '0' || getComputedStyle(el).visibility === 'hidden'
-      )
-    },
-    undefined,
-    { timeout: 3500 }
-  )
+        return (
+          !el ||
+          getComputedStyle(el).opacity === '0' ||
+          getComputedStyle(el).visibility === 'hidden'
+        )
+      },
+      undefined,
+      { timeout: 3500 }
+    )
+  } catch (error) {
+    const state = await page.evaluate(() => {
+      const el = document.querySelector('.intro-loader, intro-loader') as HTMLElement | null
+      const cs = el ? getComputedStyle(el) : null
+      const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming
+      const resources = performance.getEntriesByType('resource') as PerformanceResourceTiming[]
+
+      return {
+        now: Math.round(performance.now()),
+        readyState: document.readyState,
+        domContentLoaded: nav ? Math.round(nav.domContentLoadedEventEnd) : -1,
+        loadEvent: nav ? Math.round(nav.loadEventEnd) : -1,
+        appChildren: document.querySelector('#app')?.childElementCount ?? -1,
+        appRootMounted: Boolean(document.querySelector('app-root')),
+        htmlClasses: document.documentElement.className,
+        visibilityState: document.visibilityState,
+        scroll: [Math.round(window.scrollX), Math.round(window.scrollY)],
+        router: Boolean((window as unknown as { router?: unknown }).router),
+        paint: performance.getEntriesByType('paint').map((entry) => [entry.name, entry.startTime]),
+        resourceCount: resources.length,
+        lastResources: resources
+          .slice(-8)
+          .map((entry) => [
+            entry.name.replace(/^.*\//, '').slice(0, 80),
+            Math.round(entry.startTime),
+            Math.round(entry.duration),
+          ]),
+        loader: el
+          ? {
+              className: el.className,
+              opacity: cs?.opacity,
+              visibility: cs?.visibility,
+              display: cs?.display,
+              rect: [
+                Math.round(el.getBoundingClientRect().width),
+                Math.round(el.getBoundingClientRect().height),
+              ],
+              percent: el.querySelector('.intro-loader-percent')?.textContent,
+            }
+          : null,
+      }
+    })
+
+    throw new Error(`boot overlay did not retire; state=${JSON.stringify(state)}`, {
+      cause: error,
+    })
+  }
+}
 
 const gridHitTest = (page: Page) =>
   page.evaluate(() => {
@@ -84,7 +135,7 @@ const upgradeAudit = (page: Page) =>
             const r = el.getBoundingClientRect()
             const cs = getComputedStyle(el)
 
-            // Fixed-position hosts (app-nav, cookie-banner) are legitimately
+            // Fixed-position hosts (app-nav, stats-hud) are legitimately
             // 0×0 — the visible box lives on a fixed descendant, so the audit
             // checks the deepest rendered box, not the host's own rect.
             const deepSize = (root: Element | ShadowRoot): number => {
