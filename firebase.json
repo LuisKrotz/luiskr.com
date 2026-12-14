@@ -47,7 +47,7 @@
           },
           {
             "key": "Content-Signal",
-            "value": "ai-train=yes, search=yes, ai-input=yes"
+            "value": "ai-train=no, search=yes, ai-input=yes"
           },
           {
             "key": "Content-Security-Policy",
@@ -556,6 +556,40 @@
             "value": "*"
           }
         ]
+      },
+      {
+        "source": "**/robots.txt",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
+      },
+      {
+        "source": "/.well-known/security.txt",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain; charset=utf-8"
+          },
+          {
+            "key": "Access-Control-Allow-Origin",
+            "value": "*"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600"
+          }
+        ]
       }
     ],
     "rewrites": [
@@ -606,6 +640,10 @@
       {
         "source": "/.well-known/api-catalog",
         "destination": "/meta/.well-known/api-catalog"
+      },
+      {
+        "source": "/.well-known/security.txt",
+        "destination": "/meta/.well-known/security.txt"
       },
       {
         "source": "/openapi.json",

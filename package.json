@@ -1,6 +1,6 @@
 {
   "name": "luiskr.com",
-  "version": "5.4.3",
+  "version": "5.4.4",
   "private": true,
   "workspaces": [
     "shared",
@@ -139,8 +139,8 @@
     "**/test-exclude/glob": "14.0.6",
     "**/mythos-agent/glob": "14.0.6",
     "**/typescript-estree/minimatch": "11.0.10",
-    "**/typedoc/minimatch": "10.2.6",
-    "**/app-builder-lib/minimatch": "11.0.10",
+    "typedoc/minimatch": "file:shared/local-modules/minimatch",
+    "app-builder-lib/minimatch": "file:shared/local-modules/minimatch",
     "**/@electron/universal/minimatch": "11.0.10",
     "**/test-exclude/minimatch": "11.0.10",
     "**/cross-spawn": "^7.1.2",
@@ -152,7 +152,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@lhci/cli": "^0.15.1",
+    "@lhci/cli": "^0.17.0",
     "@playwright/test": "^1.65.1",
     "@types/pixelmatch": "^7.1.0",
     "@types/pngjs": "^6.0.5",

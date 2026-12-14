@@ -17,8 +17,8 @@
     {
       "package": "glob",
       "advisory": "GHSA-c6wh-w8c3-cv3g",
-      "severity": "high",
-      "justification": "glob@7.2.3 is required by @electron/asar@3.4.1, pinned exactly by app-builder-lib; no patched 7.x release exists and glob 14 is API-incompatible with asar's promisified callback use. Dev-only Electron packaging tooling crawls maintainer-controlled build paths whose checkout roots contain no braces, so the absolute-ignore bypass has no trigger path here and never ships in the production bundle.",
+      "severity": "moderate",
+      "justification": "glob@7.2.3 is required by @electron/asar@3.4.1, pinned exactly by the stable electron-builder 26.x line; upstream states asar v4 is ESM-only and will be adopted in electron-builder's ESM-migrated v27 major. No patched 7.x release exists and glob 14 is API-incompatible with asar's promisified callback use. Dev-only Electron packaging tooling crawls maintainer-controlled build paths whose checkout roots contain no braces, so the absolute-ignore bypass has no trigger path here and never ships in the production bundle.",
       "review": "2027-06-11"
     }
   ]
