@@ -258,6 +258,62 @@
       "line": 0,
       "justification": "picomatch 2.3.2/4.0.5/4.0.7 — no patched release exists (vulnerable <=4.0.7, latest published is 4.0.7). Dev-only reach: vite (build), stylelint→micromatch (lint), jest→anymatch (test). The ReDoS needs an attacker-controlled extglob pattern; all three consumers glob this repo's own static config patterns at build/lint/test time, never untrusted input, and picomatch never ships in the production bundle.",
       "review": "2027-05-09"
+    },
+    {
+      "rule": "dep:GHSA-c6wh-w8c3-cv3g",
+      "file": "yarn.lock",
+      "line": 0,
+      "justification": "glob@7.2.3 — dev-only transitive dependency via @lhci/cli→chrome-launcher→rimraf and electron-builder→app-builder-lib→@electron/asar. No patched 7.x release exists and v8+ requires upstream major adoption; never ships in the production bundle and only globs static local repo/dist paths.",
+      "review": "2027-05-09"
+    },
+    {
+      "rule": "dep:GHSA-c859-jr93-m5j4",
+      "file": "yarn.lock",
+      "line": 0,
+      "justification": "minimatch@10.2.6 — latest 10.x release pinned by typedoc@0.28.20 and app-builder-lib@26.18.1 (v11 is API-incompatible upstream). Strictly dev-only docs/packaging tooling matching static local paths; never ships in the production bundle.",
+      "review": "2027-05-09"
+    },
+    {
+      "rule": "headers:header-no-csp",
+      "file": "vite.config.js",
+      "line": 0,
+      "justification": "vite.config.js serves only local dev/preview middleware (Vite HMR requires un-pinned dev scripts); production Content-Security-Policy is enforced on all routes in firebase.json.",
+      "review": "2027-05-09"
+    },
+    {
+      "rule": "headers:header-no-hsts",
+      "file": "vite.config.js",
+      "line": 0,
+      "justification": "vite.config.js serves only local dev/preview over http://localhost where HSTS must not be set; production Strict-Transport-Security (max-age=63072000; includeSubDomains; preload) is enforced in firebase.json.",
+      "review": "2027-05-09"
+    },
+    {
+      "rule": "headers:header-no-xframe",
+      "file": "vite.config.js",
+      "line": 0,
+      "justification": "vite.config.js serves only local dev/preview middleware; production X-Frame-Options: SAMEORIGIN is enforced in firebase.json.",
+      "review": "2027-05-09"
+    },
+    {
+      "rule": "headers:header-no-xcontent-type",
+      "file": "vite.config.js",
+      "line": 0,
+      "justification": "vite.config.js serves only local dev/preview middleware; production X-Content-Type-Options: nosniff is enforced in firebase.json.",
+      "review": "2027-05-09"
+    },
+    {
+      "rule": "headers:header-no-referrer-policy",
+      "file": "vite.config.js",
+      "line": 0,
+      "justification": "vite.config.js serves only local dev/preview middleware; production Referrer-Policy: strict-origin-when-cross-origin is enforced in firebase.json.",
+      "review": "2027-05-09"
+    },
+    {
+      "rule": "headers:header-no-permissions-policy",
+      "file": "vite.config.js",
+      "line": 0,
+      "justification": "vite.config.js serves only local dev/preview middleware; production Permissions-Policy (camera=(), microphone=(), geolocation=(), payment=(), usb=()) is enforced in firebase.json.",
+      "review": "2027-05-09"
     }
   ]
 }

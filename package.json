@@ -1,6 +1,6 @@
 {
   "name": "luiskr.com",
-  "version": "5.3.25",
+  "version": "5.3.26",
   "private": true,
   "workspaces": [
     "shared",
@@ -105,7 +105,7 @@
     "test:mobile:unit": "TEST_MOBILE=1 yarn workspace @luiskr/shared test bundle-safety mobile-resilience && yarn workspace @luiskr/website test custom-elements-lifecycle"
   },
   "dependencies": {
-    "firebase": "^13.0.0",
+    "firebase": "^13.5.1",
     "three": "0.184.0"
   },
   "optionalDependencies": {
@@ -116,6 +116,14 @@
     "tmp": "^0.2.7",
     "basic-ftp": "^6.2.6",
     "uuid": "^11.1.1",
+    "**/websocket-driver": "^0.8.3",
+    "**/cross-spawn": "^7.1.2",
+    "**/lighthouse/ws": "^7.5.15",
+    "**/puppeteer-core/ws": "^8.23.2",
+    "**/puppeteer/ws": "^8.23.2",
+    "**/happy-dom/ws": "^8.23.2",
+    "**/tar": "^8.1.8",
+    "**/terser": "^5.51.4",
     "**/lodash-es": "4.18.1",
     "**/katex": "^0.19.0",
     "**/markdown-it": "^14.3.3",
@@ -138,11 +146,14 @@
     "**/workbox-build/glob": "14.0.6",
     "**/test-exclude/glob": "14.0.6",
     "**/mythos-agent/glob": "14.0.6",
-    "**/typescript-estree/minimatch": "11.0.8",
-    "typedoc/minimatch": "10.2.5",
-    "**/app-builder-lib/minimatch": "11.0.8",
-    "**/@electron/universal/minimatch": "11.0.8",
-    "**/test-exclude/minimatch": "11.0.8"
+    "**/typescript-estree/minimatch": "^11.0.13",
+    "**/glob/minimatch": "^11.0.13",
+    "**/eslint/minimatch": "^11.0.13",
+    "**/@eslint/config-array/minimatch": "^11.0.13",
+    "typedoc/minimatch": "^10.2.6",
+    "**/app-builder-lib/minimatch": "^10.2.6",
+    "**/@electron/universal/minimatch": "^11.0.13",
+    "**/test-exclude/minimatch": "^11.0.13"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -173,7 +184,7 @@
     "resize-observer-polyfill": "^1.5.1",
     "sass": "^1.102.0",
     "stylelint": "^17.16.0",
-    "terser": "^5.51.2",
+    "terser": "^5.51.4",
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.13.1",
     "typescript": "^6.0.3",
