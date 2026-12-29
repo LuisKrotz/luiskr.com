@@ -34,7 +34,7 @@ Under NO circumstances may any hardcoded values be introduced into any file in t
      - `'https://storage.googleapis.com/luiskr.com/public/_v3/'` → `URLS.CDN_BASE`
      - `'about-section'`, `'legal-footer'` → `CMS_KEYS.ABOUT_SECTION`, `CMS_KEYS.LEGAL_FOOTER`
      - `'decoding'`, `'loading'`, `'trigger'` → `ATTRS.DECODING`, `ATTRS.LOADING`, `ATTRS.TRIGGER`
-     - All event names (e.g. `'cookieAction'`, `'resize'`) → `EVENTS.*`
+     - All event names (e.g. `'languagechange'`, `'resize'`) → `EVENTS.*`
    - **Test files (`<module>/tests/**/*.js`) follow the same rule**: tests must import all application string values from `core/constants.js` (`TAGS`, `CLASSES`, `ATTRS`, `EVENTS`, `MUTATIONS`, `PATHS`, `SELECTORS`, `IDS`, `STORAGE_KEYS`, `LOCALES`, `THEME`, `STRINGS`, `CSS_PROPS`, `URLS`, `MEDIA`, `TEXT`, `ROUTE_NAMES`, `TRANSLATION_KEYS`, `UI_KEYS`, `COMPONENT_KEYS`, `CMS_KEYS`, `KEYS`, `ANIMATION`, …) or CMS tokens from `cms/tokens.js` — never assert against, query, or dispatch with inline string literals when a token exists.
    - Test-only vocabulary (fixture element tags, sample project IDs/slugs, sample text, sample award names) must be declared once in `shared/tests/fixtures/test-constants.js` (`TEST_TAGS`, `TEST_TEXT`, `TEST_PROJECTS`, `TEST_AWARDS`) and imported from there — never repeated inline.
    - Strings that are legitimately not tokens — import paths, test `describe()`/`test()` names, Node API arguments (`'fs'`, `'path'`, `'utf-8'`), regex syntax fragments, and unique one-off fixture data — may remain literal.

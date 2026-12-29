@@ -297,10 +297,33 @@
 
       html,
       body {
-        background-color: #040404;
-        color: #fff;
+        background-color: #f6f0e2;
+        color: #1b1710;
         max-width: 100%;
         min-height: 100%;
+      }
+
+      html.dark-mode,
+      html.dark-mode body {
+        background-color: #000;
+        color: #fff;
+      }
+
+      /* Critical skip-link positioning so warm reloads (intro-skip) never
+         flash "Skip to content" statically before app.scss arrives. */
+      .skip-link {
+        position: fixed;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        transform: translateY(-110%);
+        pointer-events: none;
+      }
+
+      .skip-link:focus {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
       }
 
       /* Pre-CSS boot contract — mirrors intro-loader.scss and the
@@ -483,14 +506,10 @@
     <script>
       // Legacy inline boot block (pre-module era — predates the token
       // modules, so its literals stay inline): analytics IDs, the
-      // cookie-consent storage key/event/class names, the logo-reveal
-      // class, and a UA-sniffing chain that resolves `browser` to a
-      // single engine name for the `is_<browser>` document class.
+      // logo-reveal class, and a UA-sniffing chain that resolves `browser`
+      // to a single engine name for the `is_<browser>` document class.
       const analytics = 'G-T3PW8BFNS6',
         clarityId = 'z4x46kty5o',
-        cookie = 'cookie',
-        cookieClass = 'hide-cookie-banner',
-        cookieListener = 'cookieAction',
         logoClass = 'show-logo',
         isOpera =
           (!!window.opr && !!opr.addons) ||
@@ -539,60 +558,48 @@
             : ' system-other'
       }
       // One-shot analytics bootstrap — injects gtag.js + the Clarity tag
-      // only after cookie consent (called via scheduleAnalytics), then
-      // hides the banner. _gtagLoaded guards against double injection.
+      // once when the page loads on production hosts. Loopback/local hosts
+      // skip injection so dev/preview/Lighthouse runs never pollute metrics
+      // or fail Best Practices on blocked third-party sync pixels.
+      // _gtagLoaded guards against double injection.
       function initAnalytics() {
-        if (!window._gtagLoaded) {
-          window._gtagLoaded = !0
-          const s = document.createElement('script')
-          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + analytics
-          s.async = !0
-          document.head.appendChild(s)
-          gtag('js', new Date())
-          gtag('config', analytics)
-          // Microsoft Clarity — same cookie-consent gate + deferred schedule as
-          // GA. window.clarity is the command queue the remote tag hydrates.
-          ;(function (c, l, a, r, i, t, y) {
-            c[a] =
-              c[a] ||
-              function () {
-                ;(c[a].q = c[a].q || []).push(arguments)
-              }
-            t = l.createElement(r)
-            t.async = 1
-            t.src = 'https://www.clarity.ms/tag/' + i + '?ref=bwt'
-            y = l.getElementsByTagName(r)[0]
-            y.parentNode.insertBefore(t, y)
-          })(window, document, 'clarity', 'script', clarityId)
-          console.groupCollapsed('%cGDPR INFO: Loaded Analytics:', globals.styles.title1)
-          console.groupCollapsed('%cGoogle Analytics', globals.styles.title2)
-          console.info('%cINIT: Analytics', globals.styles.info)
-          console.info('%cSENT PAGEVIEW: %s', globals.styles.info, window.location.href)
-          console.groupEnd()
-          console.groupEnd()
-          document.body.classList.add(cookieClass)
-        }
-      }
-      // Consented-analytics trigger: first scroll/touch/mousemove OR a 4s
-      // fallback — whichever lands first boots the tags exactly once.
-      function scheduleAnalytics() {
-        const trigger = () => {
-          window.removeEventListener('scroll', trigger)
-          window.removeEventListener('touchstart', trigger)
-          window.removeEventListener('mousemove', trigger)
-          initAnalytics()
-        }
-        window.addEventListener('scroll', trigger, { passive: !0, once: !0 })
-        window.addEventListener('touchstart', trigger, { passive: !0, once: !0 })
-        window.addEventListener('mousemove', trigger, { passive: !0, once: !0 })
-        setTimeout(initAnalytics, 4000)
+        if (
+          window._gtagLoaded ||
+          /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$|\.local$/i.test(location.hostname)
+        )
+          return
+        window._gtagLoaded = !0
+        const s = document.createElement('script')
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + analytics
+        s.async = !0
+        document.head.appendChild(s)
+        gtag('js', new Date())
+        gtag('config', analytics)
+        // Microsoft Clarity — window.clarity is the command queue the remote tag hydrates.
+        ;(function (c, l, a, r, i, t, y) {
+          c[a] =
+            c[a] ||
+            function () {
+              ;(c[a].q = c[a].q || []).push(arguments)
+            }
+          t = l.createElement(r)
+          t.async = 1
+          t.src = 'https://www.clarity.ms/tag/' + i + '?ref=bwt'
+          y = l.getElementsByTagName(r)[0]
+          y.parentNode.insertBefore(t, y)
+        })(window, document, 'clarity', 'script', clarityId)
+        console.groupCollapsed('%cANALYTICS INFO: Loaded Analytics:', globals.styles.title1)
+        console.groupCollapsed('%cGoogle Analytics', globals.styles.title2)
+        console.info('%cINIT: Analytics', globals.styles.info)
+        console.info('%cSENT PAGEVIEW: %s', globals.styles.info, window.location.href)
+        console.groupEnd()
+        console.groupEnd()
       }
       // Boot side-effects as one comma-expression: warn IE/Legacy-Edge
       // visitors, stamp `is_<browser>` on <html>, publish the console
       // greeting styles, seed dataLayer, add the OS class, schedule the
-      // logo reveal 625ms after DOMContentLoaded, gate analytics on the
-      // stored consent flag (or wait for the cookieAction event), and
-      // print the console greeting + self-XSS warning.
+      // logo reveal 625ms after DOMContentLoaded, initialize analytics once
+      // on page load, and print the console greeting + self-XSS warning.
       ;((isIE || isEdge) &&
         alert(
           "Incompatible browser detected. Your browser don't use modern web standards. Update your browser to enjoy our content."
@@ -617,17 +624,9 @@
             document.body.classList.add(logoClass)
           }, 625)
         }),
-        !0 === JSON.parse(localStorage.getItem(cookie))
-          ? scheduleAnalytics()
-          : document.addEventListener(
-              'cookieAction',
-              () => {
-                !0 === JSON.parse(localStorage.getItem(cookie))
-                  ? scheduleAnalytics()
-                  : document.body.classList.add(cookieClass)
-              },
-              { passive: !0 }
-            ),
+        document.readyState === 'complete'
+          ? initAnalytics()
+          : window.addEventListener('load', initAnalytics, { once: !0 }),
         console.info('%cLuis Krötz', globals.styles.greeting),
         console.info(
           '%cAvoid pasting code from unkown sources here.\nIt may be harmfull to your own security.\nIf you have any issues, send an email to\nluiskrotz@gmail.com.',
